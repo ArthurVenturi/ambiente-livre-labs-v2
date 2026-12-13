@@ -7,17 +7,32 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/icon/module',
     '@nuxt/image',
-    'nuxt-webhook-validators'
+    'nuxt-webhook-validators',
+    '@nuxt/hints'
   ],
-  devtools: { enabled: false },
+  devtools: {
+    enabled: true,
+    timeline: {
+      enabled: true
+    }
+  },
   compatibilityDate: '2024-04-03',
+  routeRules: {
+    '/': { prerender: true },
+  },
+  content: {
+    database: {
+      type: 'sqlite',
+      filename: '/tmp/contents.sqlite',
+    }
+  },
   studio: {
     route: '/_studio',
     repository: {
       provider: 'github', // 'github' or 'gitlab', default: 'github'
       owner: 'ambientelivre', // your GitHub/GitLab username or organization
       repo: 'ambiente-livre-labs-v2', // your repository name
-      branch: 'main', // the branch to commit to (default: main)
+      branch: 'development', // the branch to commit to (default: main)
     }
   },
   css: [

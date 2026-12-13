@@ -1,9 +1,12 @@
 ---
-title: Alfresco ECM Extensions
+title: Alfresco ECM
 categories:
   - ECM
+software:
+  - Alfresco Content Services
 description: Reusable extensions for Alfresco Content Services, including document lifecycle integration, metadata handling and enterprise content workflows.
 featured: true
+logo: /plugins/logos/alfresco.svg
 github:
   stars: 98
   license: Apache-2.0
@@ -44,7 +47,7 @@ Extend document lifecycle and metadata workflows in Alfresco Content Services.
 
 ## Overview
 
-Alfresco ECM Extensions is a set of reusable modules that plug into reflex into all Alfresco Content Services and cover the most common enterprise content scenarios.
+Alfresco ECM is a set of reusable modules that plug into reflex into all Alfresco Content Services and cover the most common enterprise content scenarios.
 
 ### Features
 

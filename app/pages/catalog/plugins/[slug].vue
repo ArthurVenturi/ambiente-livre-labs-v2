@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import type { TabsItem } from '@nuxt/ui'
-import type { Plugin } from '~/types/plugin'
 import AvatarGroup from '~/components/element/AvatarGroup.vue'
-
-const props = defineProps<{
-  plugin: Plugin
-}>()
 
 const items = ref<TabsItem[]>([
   { label: 'Overview', value: 'overview', icon: 'line-md:confirm-circle' },
@@ -47,14 +42,12 @@ useSeoMeta({
   <main v-if="pluginData" class="w-full">
     <div class="mx-auto w-[min(1000px,calc(100%-2rem))] pb-16 pt-6">
       <UBreadcrumb :items="[{ label: 'Catalog', to: '/catalog' }, { label: pluginData.title }]" class="mb-8" />
-
       <div class="flex flex-col gap-6 pb-10 dark:border-zinc-800 md:flex-row md:items-start md:justify-between">
         <div class="flex items-start gap-4">
-          <div
-            class="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-indigo-100 bg-indigo-50 text-lg font-bold text-indigo-600 dark:border-indigo-900 dark:bg-indigo-950">
-            <img v-if="pluginData.logo && !logoFailed" :src="pluginData.logo" :alt="`${pluginData.title} logo`"
-              class="size-10 object-contain" @error="logoFailed = true">
-            <span v-else>{{ pluginData.initials || pluginData.title.slice(0, 2) }}</span>
+          <div class="grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-indigo-100 text-lg font-bold text-indigo-600 dark:border-indigo-900 dark:bg-indigo-950">
+            <NuxtImg v-if="pluginData.logo && !logoFailed" :src="pluginData.logo" :alt="`${pluginData.title} logo`"
+              class="size-10 object-contain" @error="logoFailed = true"/>
+            <span v-else>{{ pluginData.title.slice(0, 2) }}</span>
           </div>
           <div class="grid grid-rows-3">
             <div class="inline-flex items-center text-xs py-1 gap-1">
@@ -62,14 +55,14 @@ useSeoMeta({
               <Icon v-if="pluginData.type?.toLowerCase() === 'integration'" name="line-md:arrows-horizontal-alt"
                 mode="svg" size="16" class="shrink-0 text-zinc-400" />
               <span class="p-1">{{ pluginData.type }}</span>
-              <Icon v-if="pluginData.openSource" name="boxicons:community" mode="svg" size="16"
+              <!-- <Icon v-if="pluginData.openSource" name="boxicons:community" mode="svg" size="16"
                 class="shrink-0 text-zinc-400" />
               <Icon v-else name="line-md:security-twotone" mode="svg" size="16" class="shrink-0 text-zinc-400" />
-              <span class="p-1">{{ pluginData.openSource ? 'Community' : 'Enterprise' }}</span>
-              <template v-if="pluginData.verified">
+              <span class="p-1">{{ pluginData.openSource ? 'Community' : 'Enterprise' }}</span> -->
+              <!-- <template v-if="pluginData.verified">
                 <Icon name="line-md:confirm-circle" mode="svg" size="16" class="shrink-0 text-zinc-400" />
                 <span class="p-1">Verified</span>
-              </template>
+              </template> -->
             </div>
             <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-white">
               {{ pluginData.title }}
@@ -93,7 +86,7 @@ useSeoMeta({
         </div>
 
         <UButton color="neutral" :href="pluginData.github.downloadUrl" target="_blank" rel="noopener noreferrer"
-          variant="outline" class="self-center mr-[10%]">
+          variant="outline" class="self-center mr-[8%]">
           <Icon name="line-md:download" mode="svg" />
           Get Plugin
         </UButton>
@@ -104,7 +97,7 @@ useSeoMeta({
         <UTabs v-model="activeTab" color="neutral" variant="link" :content="true" :items="items" class="w-full">
           <template #content="{ item }">
             <div class="p-4">
-              <PluginChangelog v-if="item.value === 'changelog'" :nodes="sections.changelog" :doc="plugin!" />
+              <PluginChangelog v-if="item.value === 'changelog'" :nodes="sections.changelog" :doc="plugin!"  />
 
               <ContentRenderer v-else-if="sections[item.value as PluginTab].length"
                 :value="toDoc(plugin, sections[item.value as PluginTab])" />

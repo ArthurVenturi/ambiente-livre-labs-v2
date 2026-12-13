@@ -1,36 +1,12 @@
 <script setup lang="ts">
-interface Plugin {
-  kind: string
-  path: string
-  title: string
-  description: string
-  type: string
-  software: string[]
-  version?: string
-  publisher: string
-  license: string
-  logo?: string
-  initials?: string
-  downloadUrl: string
-  categories: string[]
-  keywords: string[]
-  featured: boolean
-  openSource: boolean
-  verified: boolean
-  github?: {
-    stars: number
-    license: string | null
-    release: { tag: string } | null
-    contributorCount: number
-  } | null
-}
+import type { Plugin } from '~/types/plugin'
 
-const { data: content } = await useAsyncData('plugin-catalog', () =>
-  queryCollection('content').where('kind', '=', 'plugin').all(),
+const route = useRoute()
+const { data: content } = await useAsyncData('catalog-plugins', () =>
+  queryCollection('content').all(),
 )
 
 const plugins = computed<Plugin[]>(() => (content.value || []) as unknown as Plugin[])
-const route = useRoute()
 const router = useRouter()
 const search = ref(typeof route.query.search === 'string' ? route.query.search : '')
 const selectedTypes = ref<string[]>([])
@@ -82,7 +58,7 @@ const filteredPlugins = computed(() => {
     if (sortBy.value === 'name-asc') return a.title.localeCompare(b.title)
     if (sortBy.value === 'name-desc') return b.title.localeCompare(a.title)
     if (sortBy.value === 'publisher') return a.publisher.localeCompare(b.publisher)
-    return Number(b.featured) - Number(a.featured) || a.title.localeCompare(b.title)
+    return a.title.localeCompare(b.title)
   })
 })
 
@@ -132,15 +108,15 @@ useSeoMeta({
 
 <template>
   <main class="w-full px-0">
-    <div class="mx-auto grid w-[min(1320px,calc(100%-4rem))] grid-cols-1 gap-y-7 pb-12 lg:grid-cols-[228px_minmax(0,1fr)] lg:gap-x-8">
+    <div
+      class="mx-auto grid w-[min(1320px,calc(100%-4rem))] grid-cols-1 gap-y-7 pb-12 lg:grid-cols-[228px_minmax(0,1fr)] lg:gap-x-8">
       <section class="max-w-175 md:px-0 lg:col-span-2 lg:col-start-2">
         <h1 class="mt-3 text-4xl font-semibold tracking-[-0.07em] text-zinc-900 dark:text-white md:text-5xl">Browse
           <span class="text-sky-600">plugins</span>
         </h1>
       </section>
 
-      <div
-        class="mx-auto flex w-full max-w-175 items-center gap-2 md:max-w-none lg:col-start-2 lg:row-start-2 lg:mx-0">
+      <div class="mx-auto flex w-full max-w-175 items-center gap-2 md:max-w-none lg:col-start-2 lg:row-start-2 lg:mx-0">
         <section
           class="flex flex-1 items-stretch rounded-xl border border-default bg-default shadow-sm focus-within:border-primary"
           aria-label="Search plugins">
@@ -305,35 +281,33 @@ useSeoMeta({
                   </UBadge>
                 </div>
                 <UDropdownMenu class="ml-auto shrink-0" :content="{ align: 'end' }" :items="[sortItems.map(item => ({
-              ...item,
-              type: 'checkbox' as const,
-              checked: sortBy === item.value,
-              onUpdateChecked: () => sortBy = item.value,
-            }))]">
-              <UButton color="neutral" variant="ghost" size="sm" trailing-icon="line-md:chevron-down"
-                class="min-w-44 shrink-0 justify-between rounded-full bg-white text-zinc-500 hover:bg-transparent dark:bg-labs-navy dark:text-zinc-400">
-                <span class="flex items-center gap-2">
-                  <Icon name="line-md:filter" />
-                  Sort by <strong class="text-zinc-900 dark:text-white">{{sortItems.find(item => item.value ===
-                    sortBy)?.label
-                    }}</strong>
-                </span>
-              </UButton>
-            </UDropdownMenu>
-
-
+                  ...item,
+                  type: 'checkbox' as const,
+                  checked: sortBy === item.value,
+                  onUpdateChecked: () => sortBy = item.value,
+                }))]">
+                  <UButton color="neutral" variant="ghost" size="sm" trailing-icon="line-md:chevron-down"
+                    class="min-w-44 shrink-0 justify-between rounded-full bg-white text-zinc-500 hover:bg-transparent dark:bg-labs-navy dark:text-zinc-400">
+                    <span class="flex items-center gap-2">
+                      <Icon name="line-md:filter" />
+                      Sort by <strong class="text-zinc-900 dark:text-white">{{sortItems.find(item => item.value ===
+                        sortBy)?.label
+                        }}</strong>
+                    </span>
+                  </UButton>
+                </UDropdownMenu>
               </div>
             </div>
-            
+
           </div>
 
           <div v-if="pagedPlugins.length" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
-            <PluginCard v-for="plugin in pagedPlugins" :key="plugin.path" :plugin="plugin" />
+            <PluginCard v-for="plugin in pagedPlugins" :key="plugin.title" :plugin="plugin" />
           </div>
-          <UEmpty v-else icon="line-md:search" title="No plugins found"
+          <LazyUEmpty v-else icon="line-md:search" title="No plugins found"
             description="Try another search or remove one of your filters."
             class="border border-dashed border-zinc-200 dark:border-zinc-800">
-          </UEmpty>
+          </LazyUEmpty>
           <div v-if="filteredPlugins.length" class="mt-8 flex items-center justify-center">
             <UPagination v-model:page="page" :items-per-page="pageSize" :total="filteredPlugins.length" show-edges />
           </div>

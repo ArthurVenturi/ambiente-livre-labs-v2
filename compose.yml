@@ -1,0 +1,8 @@
+services:
+  ambientelivre-labs:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      NUXT_PUBLIC_SITE_URL: http://localhost
+    restart: unless-stopped
