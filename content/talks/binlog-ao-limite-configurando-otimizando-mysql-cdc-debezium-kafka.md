@@ -3,7 +3,7 @@ kind: talk
 title: "O Binlog ao Limite: Configurando e Otimizando o MySQL para CDC com Debezium e Kafka"
 description: "Uma apresentação prática sobre como preparar o MySQL de origem para Change Data Capture com Debezium e Kafka."
 speaker: Marcio Junior Vieira
-category: Data Engineering
+category: Big Data & Data Science
 conference: MySQL BR Conf
 edition: "2026"
 pdf: /talks/MySQL_BR_Conf/2026/binlog-ao-limite-configurando-otimizando-mysql-cdc-debezium-kafka.pdf

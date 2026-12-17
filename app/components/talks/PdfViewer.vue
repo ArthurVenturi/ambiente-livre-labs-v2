@@ -87,7 +87,7 @@ async function loadDocument() {
     documentTask = task
     const document = await task.promise
     if (sequence !== loadSequence) {
-      await document.destroy()
+      await document.cleanup()
       return
     }
 

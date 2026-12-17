@@ -125,9 +125,10 @@ const slideStyle = computed(() => ({
 
       <div class="ms-auto flex items-center gap-1">
         <UButton color="neutral" variant="ghost" size="sm" square icon="lucide:download"
-          aria-label="Download PDF" :disabled="loading"  />
-        <UButton color="neutral" variant="ghost" size="sm" square icon="lucide:maximize"
-          aria-label="Fullscreen" :disabled="loading" />
+          :href="src"
+          external
+          download
+          aria-label="Download PDF" />
       </div>
     </div>
 
@@ -199,12 +200,12 @@ const slideStyle = computed(() => ({
         <!-- Side arrows on large slides (desktop) -->
         <template v-if="!loading && pageCount">
           <UButton
-            class="absolute start-3 top-1/2 hidden -translate-y-1/2 rounded-full shadow-md lg:inline-flex"
+            class="absolute  inset-s-3 top-1/2 hidden -translate-y-1/2 rounded-full shadow-md lg:inline-flex"
             color="neutral" variant="outline" size="lg" square icon="lucide:chevron-left"
             aria-label="Previous slide" :disabled="page <= 1" @click="go(page - 1)"
           />
           <UButton
-            class="absolute end-3 top-1/2 hidden -translate-y-1/2 rounded-full shadow-md lg:inline-flex"
+            class="absolute inset-e-3 top-1/2 hidden -translate-y-1/2 rounded-full shadow-md lg:inline-flex"
             color="neutral" variant="outline" size="lg" square icon="lucide:chevron-right"
             aria-label="Next slide" :disabled="page >= pageCount" @click="go(page + 1)"
           />
@@ -229,7 +230,7 @@ const slideStyle = computed(() => ({
                   class="block h-auto w-full"
                   :aria-label="`Preview of slide ${n}`"
                 />
-                <span class="absolute bottom-0.5 end-1 text-[9px] font-medium text-zinc-500">{{ n }}</span>
+                <span class="absolute bottom-0.5 inset-e-1 text-[9px] font-medium text-zinc-500">{{ n }}</span>
               </button>
             </li>
           </ul>

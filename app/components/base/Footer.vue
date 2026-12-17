@@ -12,7 +12,6 @@ const socials = [
 
 <template>
   <footer class="flex flex-col gap-6 px-6 py-5 text-zinc-900 transition-colors duration-300 sm:px-12 lg:px-24">
-    <USeparator class="w-full" />
     <p
       class="text-5xl font-extrabold leading-none text-transparent sm:text-7xl lg:text-8xl"
       style="-webkit-text-stroke: 2px black;"

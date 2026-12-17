@@ -68,7 +68,6 @@ useSeoMeta({
   <main class="w-full pb-20">
     <div class="mx-auto w-[min(1320px,calc(100%-2rem))] md:w-[min(1320px,calc(100%-4rem))]">
       <section class="pt-6 md:pt-10">
-        <p class="mb-2 text-[0.65rem] font-bold tracking-[0.12em] text-zinc-400">TALKS</p>
         <h1 class="max-w-3xl text-4xl font-semibold tracking-[-0.07em] text-zinc-900 dark:text-white md:text-5xl">
           Conferences and <span class="text-sky-600">lectures</span>
         </h1>
