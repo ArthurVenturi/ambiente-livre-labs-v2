@@ -1,21 +1,23 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
-  total?: number
-  loading?: boolean
-}>(), {
-  total: 24,
-  loading: false,
-})
+import PdfViewer from './PdfViewer.vue'
+
+const props = defineProps<{
+  src: string
+}>()
 
 const page = defineModel<number>('page', { default: 1 })
 
 const zoom = ref(100)
 const railOpen = ref(true)
+const pageCount = ref(0)
+const loading = ref(true)
+const pdfViewer = ref<InstanceType<typeof PdfViewer> | null>(null)
 
-const slides = computed(() => Array.from({ length: props.total }, (_, i) => i + 1))
+const slides = computed(() => Array.from({ length: pageCount.value }, (_, i) => i + 1))
 
 function go(n: number) {
-  page.value = Math.min(props.total, Math.max(1, n))
+  if (!pageCount.value) return
+  page.value = Math.min(pageCount.value, Math.max(1, n))
 }
 function setZoom(n: number) {
   zoom.value = Math.min(200, Math.max(50, n))
@@ -25,6 +27,32 @@ function onPageInput(e: Event) {
   if (Number.isFinite(n)) go(n)
   ;(e.target as HTMLInputElement).value = String(page.value)
 }
+
+function onDocumentLoaded(total: number) {
+  pageCount.value = total
+  loading.value = false
+  if (page.value > total) page.value = total
+}
+
+function onDocumentFailed() {
+  loading.value = false
+}
+
+function renderThumbnail(canvas: HTMLCanvasElement, slide: number) {
+  void pdfViewer.value?.renderThumbnail(canvas, slide).catch((error: unknown) => {
+    if (error instanceof Error && error.name === 'RenderingCancelledException') return
+    console.error('Unable to render PDF slide thumbnail.', error)
+  })
+}
+
+function setThumbnailCanvas(element: unknown, slide: number) {
+  if (element instanceof HTMLCanvasElement && pageCount.value) renderThumbnail(element, slide)
+}
+
+watch(() => props.src, () => {
+  pageCount.value = 0
+  loading.value = true
+})
 
 // Fits the slide to the stage height first, then scales with the zoom level
 const slideStyle = computed(() => ({
@@ -66,15 +94,15 @@ const slideStyle = computed(() => ({
             type="number"
             :value="page"
             :min="1"
-            :max="total"
+            :max="pageCount"
             aria-label="Current slide"
             class="h-7 w-12 rounded-md border border-zinc-200 bg-transparent text-center text-sm text-zinc-900 [appearance:textfield] focus:border-sky-500 dark:border-zinc-700 dark:text-white [&::-webkit-inner-spin-button]:appearance-none"
             @change="onPageInput"
           >
-          <span>/ {{ total }}</span>
+          <span>/ {{ pageCount || '—' }}</span>
         </div>
         <UButton color="neutral" variant="ghost" size="sm" square icon="lucide:chevron-right"
-          aria-label="Next slide" :disabled="loading || page >= total" @click="go(page + 1)" />
+          aria-label="Next slide" :disabled="loading || page >= pageCount" @click="go(page + 1)" />
       </div>
 
       <div class="hidden h-5 w-px bg-zinc-200 dark:bg-zinc-700 sm:block" />
@@ -97,7 +125,7 @@ const slideStyle = computed(() => ({
 
       <div class="ms-auto flex items-center gap-1">
         <UButton color="neutral" variant="ghost" size="sm" square icon="lucide:download"
-          aria-label="Download PDF" :disabled="loading" />
+          aria-label="Download PDF" :disabled="loading"  />
         <UButton color="neutral" variant="ghost" size="sm" square icon="lucide:maximize"
           aria-label="Fullscreen" :disabled="loading" />
       </div>
@@ -118,7 +146,7 @@ const slideStyle = computed(() => ({
             </li>
           </template>
 
-          <li v-for="n in (loading ? [] : slides)" v-else :key="n">
+          <li v-for="n in slides" v-else :key="n">
             <button
               type="button"
               class="group flex w-full flex-col items-center gap-1.5 rounded-lg p-1 text-xs text-zinc-500 transition-colors hover:bg-zinc-200/60 dark:hover:bg-white/5"
@@ -131,10 +159,11 @@ const slideStyle = computed(() => ({
                 class="relative block aspect-video w-full overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-black/10 transition-shadow dark:bg-zinc-100"
                 :class="n === page && 'ring-2 ring-sky-500'"
               >
-                <!-- Placeholder content; replace with the pdf.js thumbnail canvas -->
-                <span class="absolute inset-x-[12%] top-[16%] h-[10%] rounded-sm bg-zinc-300" />
-                <span class="absolute inset-x-[12%] top-[36%] h-[6%] w-3/5 rounded-sm bg-zinc-200" />
-                <span class="absolute inset-x-[12%] top-[50%] h-[6%] w-2/5 rounded-sm bg-zinc-200" />
+                <canvas
+                  :ref="element => setThumbnailCanvas(element, n)"
+                  class="block h-auto w-full"
+                  :aria-label="`Preview of slide ${n}`"
+                />
               </span>
               <span :class="n === page && 'font-semibold text-sky-600'">{{ n }}</span>
             </button>
@@ -150,30 +179,25 @@ const slideStyle = computed(() => ({
         >
           <!-- Auto margins center the slide until it overflows the stage. -->
           <div class="m-auto shrink-0" :style="slideStyle">
-            <USkeleton v-if="loading" class="aspect-video w-full rounded-lg" />
-
             <article
-              v-else
               class="relative aspect-video w-full overflow-hidden rounded-lg bg-white shadow-xl ring-1 ring-black/5"
-              :aria-label="`Slide ${page} of ${total}`"
+              :aria-label="`Slide ${page} of ${pageCount}`"
             >
-              <!-- Placeholder slide content; replace with the pdf.js page canvas -->
-              <div class="absolute inset-0 flex flex-col justify-center gap-[4%] p-[8%]">
-                <span class="text-[clamp(0.6rem,1.2vw,1rem)] font-bold tracking-widest text-sky-600">
-                  SLIDE {{ page }}
-                </span>
-                <span class="h-[10%] w-4/5 rounded bg-zinc-300" />
-                <span class="h-[10%] w-3/5 rounded bg-zinc-300" />
-                <span class="mt-[2%] h-[5%] w-full rounded bg-zinc-200" />
-                <span class="h-[5%] w-11/12 rounded bg-zinc-200" />
-                <span class="h-[5%] w-2/3 rounded bg-zinc-200" />
-              </div>
+              <PdfViewer
+                ref="pdfViewer"
+                :src="src"
+                v-model:page="page"
+                preview
+                class="absolute inset-0"
+                @loaded="onDocumentLoaded"
+                @failed="onDocumentFailed"
+              />
             </article>
           </div>
         </div>
 
         <!-- Side arrows on large slides (desktop) -->
-        <template v-if="!loading">
+        <template v-if="!loading && pageCount">
           <UButton
             class="absolute start-3 top-1/2 hidden -translate-y-1/2 rounded-full shadow-md lg:inline-flex"
             color="neutral" variant="outline" size="lg" square icon="lucide:chevron-left"
@@ -182,7 +206,7 @@ const slideStyle = computed(() => ({
           <UButton
             class="absolute end-3 top-1/2 hidden -translate-y-1/2 rounded-full shadow-md lg:inline-flex"
             color="neutral" variant="outline" size="lg" square icon="lucide:chevron-right"
-            aria-label="Next slide" :disabled="page >= total" @click="go(page + 1)"
+            aria-label="Next slide" :disabled="page >= pageCount" @click="go(page + 1)"
           />
         </template>
 
@@ -192,7 +216,7 @@ const slideStyle = computed(() => ({
             <template v-if="loading">
               <li v-for="n in 6" :key="n" class="w-20 shrink-0"><USkeleton class="aspect-video w-full rounded-md" /></li>
             </template>
-            <li v-for="n in (loading ? [] : slides)" v-else :key="n" class="w-20 shrink-0">
+            <li v-for="n in slides" v-else :key="n" class="w-20 shrink-0">
               <button
                 type="button"
                 class="relative block aspect-video w-full overflow-hidden rounded-md bg-white ring-1 ring-black/10 dark:bg-zinc-100"
@@ -200,8 +224,11 @@ const slideStyle = computed(() => ({
                 :aria-label="`Go to slide ${n}`"
                 @click="go(n)"
               >
-                <span class="absolute inset-x-[12%] top-[20%] h-[12%] rounded-sm bg-zinc-300" />
-                <span class="absolute inset-x-[12%] top-[48%] h-[8%] w-3/5 rounded-sm bg-zinc-200" />
+                <canvas
+                  :ref="element => setThumbnailCanvas(element, n)"
+                  class="block h-auto w-full"
+                  :aria-label="`Preview of slide ${n}`"
+                />
                 <span class="absolute bottom-0.5 end-1 text-[9px] font-medium text-zinc-500">{{ n }}</span>
               </button>
             </li>

@@ -15,6 +15,7 @@
     "@nuxt/icon": "^2.6.3",
     "@nuxt/image": "^2.2.1",
     "@nuxt/ui": "^4.13.1",
+    "@nuxthub/core": "^0.10.16",
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
     "install-scripts": "^1.2.0",
@@ -23,6 +24,7 @@
     "nuxt-webhook-validators": "^0.2.12",
     "pdfjs-dist": "^6.5.438",
     "tailwindcss": "^4.3.5",
+    "unstorage": "^1.17.6",
     "vue": "^3.5.46",
     "vue-router": "^5.5.1"
   },

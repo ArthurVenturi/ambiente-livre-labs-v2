@@ -8,10 +8,14 @@ const props = withDefaults(defineProps<{
 }>(), {
   preview: false,
 })
+const emit = defineEmits<{
+  loaded: [pageCount: number]
+  failed: [message: string]
+}>()
 
 const container = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
-const currentPage = ref(1)
+const currentPage = defineModel<number>('page', { default: 1 })
 const pageCount = ref(0)
 const loading = ref(true)
 const errorMessage = ref('')
@@ -20,6 +24,7 @@ let documentTask: PDFDocumentLoadingTask | undefined
 let pdfDocument: PDFDocumentProxy | undefined
 let renderTask: RenderTask | undefined
 let resizeObserver: ResizeObserver | undefined
+const thumbnailRenderTasks = new Map<HTMLCanvasElement, RenderTask>()
 let loadSequence = 0
 let renderSequence = 0
 
@@ -65,6 +70,8 @@ async function renderPage() {
 async function loadDocument() {
   const sequence = ++loadSequence
   renderTask?.cancel()
+  for (const task of thumbnailRenderTasks.values()) task.cancel()
+  thumbnailRenderTasks.clear()
   await documentTask?.destroy()
   documentTask = undefined
   pdfDocument = undefined
@@ -86,11 +93,39 @@ async function loadDocument() {
 
     pdfDocument = document
     pageCount.value = document.numPages
+    emit('loaded', document.numPages)
     await renderPage()
   } catch (error) {
     if (sequence === loadSequence) {
-      errorMessage.value = error instanceof Error ? error.message : 'The PDF could not be loaded.'
+      const message = error instanceof Error ? error.message : 'The PDF could not be loaded.'
+      errorMessage.value = message
+      emit('failed', message)
       loading.value = false
+    }
+  }
+}
+
+async function renderThumbnail(canvasElement: HTMLCanvasElement, pageNumber: number) {
+  if (!pdfDocument) return
+
+  thumbnailRenderTasks.get(canvasElement)?.cancel()
+  const page = await pdfDocument.getPage(pageNumber)
+  const pageViewport = page.getViewport({ scale: 1 })
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+  const viewport = page.getViewport({ scale: (140 / pageViewport.width) * pixelRatio })
+  const context = canvasElement.getContext('2d')
+  if (!context) throw new Error('The browser could not create a canvas context.')
+
+  canvasElement.width = Math.ceil(viewport.width)
+  canvasElement.height = Math.ceil(viewport.height)
+
+  const task = page.render({ canvas: canvasElement, canvasContext: context, viewport })
+  thumbnailRenderTasks.set(canvasElement, task)
+  try {
+    await task.promise
+  } finally {
+    if (thumbnailRenderTasks.get(canvasElement) === task) {
+      thumbnailRenderTasks.delete(canvasElement)
     }
   }
 }
@@ -98,6 +133,8 @@ async function loadDocument() {
 function changePage(amount: number) {
   currentPage.value = Math.min(pageCount.value, Math.max(1, currentPage.value + amount))
 }
+
+defineExpose({ renderThumbnail })
 
 watch(currentPage, () => {
   void renderPage()
@@ -120,6 +157,7 @@ onBeforeUnmount(() => {
   renderSequence++
   resizeObserver?.disconnect()
   renderTask?.cancel()
+  for (const task of thumbnailRenderTasks.values()) task.cancel()
   void documentTask?.destroy()
 })
 </script>
