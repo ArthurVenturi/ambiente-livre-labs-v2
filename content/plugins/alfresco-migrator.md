@@ -11,7 +11,7 @@ github:
   stars: 98
   license: Apache-2.0
   contributorCount: 1
-  downloadUrl: https://github.com/ambientelivre/alfresco-ecm
+  downloadUrl: https://github.com/ambientelivre/alfresco-migrator/releases
   createdAt: '2024-11-20T10:12:00Z'
   updatedAt: '2026-10-28T14:03:11Z'
   htmlUrl: https://github.com/ambientelivre/alfresco-ecm
@@ -43,7 +43,7 @@ verified: true
 
 Este plugin aprimora as capacidades de importação e exportação do Alfresco, permitindo a migração de tags, categorias e versões de documentos, mantendo seus metadados e histórico de auditoria.
 
-![GIF demonstracao](/docs/demostracao-migrator.gif)
+![GIF demonstracao](https://raw.githubusercontent.com/ambientelivre/alfresco-migrator/main/docs/demostracao-migrator.gif)
 
 ## Compatibilidade
 

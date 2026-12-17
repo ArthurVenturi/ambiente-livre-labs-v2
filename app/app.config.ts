@@ -33,8 +33,8 @@ export default defineAppConfig({
 
         pageSection: {
             slots: {
-                container: "gap-0 sm:gap-0 lg:gap-0 border-2 border-gray-200 border-dashed p-0 lg:p-0 md:p-0 sm:p-0",
-                header: "border-2 border-gray-200 border-dashed py-8 lg:py-10 md:py-8 sm:py-4",
+                container: "gap-0 sm:gap-0 lg:gap-0 p-0 lg:p-0 md:p-0 sm:p-0",
+                header: "py-8 lg:py-10 md:py-8 sm:py-4",
             }
         }
     }

@@ -27,7 +27,7 @@ export default defineContentConfig({
   collections: {
     content: defineCollection({
       type: 'page',
-      source: '**',
+      source: 'plugins/**',
       schema: z.object({
         kind: z.string().optional(),
         type: z.enum(['plugin', 'integration']),
@@ -42,6 +42,21 @@ export default defineContentConfig({
         verified: z.boolean().default(false),
         featured: z.boolean().default(false).optional(),
         github: github,
+      }),
+    }),
+    talks: defineCollection({
+      type: 'page',
+      source: 'talks/**',
+      schema: z.object({
+        kind: z.enum(['talk', 'resource']).optional(),
+        title: z.string().optional(),
+        description: z.string().optional(),
+        speaker: z.string().optional(),
+        category: z.string().optional(),
+        date: z.string().optional(),
+        conference: z.string().optional(),
+        edition: z.string().optional(),
+        pdf: z.string().optional(),
       }),
     }),
   },

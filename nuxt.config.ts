@@ -12,9 +12,6 @@ export default defineNuxtConfig({
   ],
   devtools: {
     enabled: true,
-    timeline: {
-      enabled: true
-    }
   },
   compatibilityDate: '2024-04-03',
   routeRules: {
@@ -45,11 +42,7 @@ export default defineNuxtConfig({
       }
     }
   },
-  vite: {
-    optimizeDeps: {
-      include: [
-        '@vue/devtools-core',
-      ]
-    }
+  nitro: {
+    compressPublicAssets: true,
   }
 })

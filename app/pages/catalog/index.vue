@@ -15,7 +15,7 @@ const selectedLicenses = ref<string[]>([])
 const sortBy = ref('recommended')
 const filtersOpen = ref(false)
 const page = ref(1)
-const pageSize = 6
+const pageSize = 12
 
 function useFacet(get: (plugin: Plugin) => string, format: (value: string) => string = value => value) {
   const options = computed(() =>

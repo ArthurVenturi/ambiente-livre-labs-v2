@@ -7,10 +7,12 @@ export interface Conference {
 }
 
 export interface Talk {
+  slug: string
   title: string
+  description?: string
   speaker: string
   category: string
-  image?: string      // TODO: will be removed to be used the slid instead
-  date: string        // ISO 8601 format
+  date?: string
+  pdf: string
   conference: Conference
 }

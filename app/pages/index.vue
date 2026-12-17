@@ -7,5 +7,6 @@ useSeoMeta({
 
 <template>
   <LandingHero />
-  <LandingSoftwareCategories />
+  <!-- <LandingSoftwareCategories />
+  <LandingQuestions /> -->
 </template>

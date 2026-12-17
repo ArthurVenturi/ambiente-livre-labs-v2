@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import type { ContentTocLink } from '@nuxt/ui'
 
-withDefaults(defineProps<{
-  links?: ContentTocLink[]
+interface ContentPage {
+  body?: {
+    toc?: {
+      links?: ContentTocLink[]
+    }
+  }
+}
+
+const props = defineProps<{
+  page?: ContentPage
   title?: string
-}>(), {
-  links: () => [],
-  title: 'On this page',
-})
+}>()
+
+const links = computed(() => props.page?.body?.toc?.links ?? [])
 </script>
 
 <template>

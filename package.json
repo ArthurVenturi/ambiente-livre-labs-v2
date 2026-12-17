@@ -18,15 +18,15 @@
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
     "install-scripts": "^1.2.0",
-    "nuxt": "4.7.0",
+    "nuxt": "4.7.1",
     "nuxt-studio": "^1.8.2",
     "nuxt-webhook-validators": "^0.2.12",
+    "pdfjs-dist": "^6.5.438",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.46",
     "vue-router": "^5.5.1"
   },
-  "allowScripts": {
-  },
+  "allowScripts": {},
   "devDependencies": {
     "@iconify-json/line-md": "^1.2.16",
     "@nuxt/devtools": "^3.4.4"

@@ -1,18 +1,9 @@
 <script setup lang="ts">
-import type { TabsItem } from '@nuxt/ui'
 import AvatarGroup from '~/components/element/AvatarGroup.vue'
-
-const items = ref<TabsItem[]>([
-  { label: 'Overview', value: 'overview', icon: 'line-md:confirm-circle' },
-  { label: 'Installation', value: 'installation', icon: 'line-md:cog-loop' },
-  { label: 'Changelog', value: 'changelog', icon: 'line-md:backup-restore' },
-])
-const activeTab = ref<PluginTab>('overview')
 
 const route = useRoute()
 const slug = route.params.slug as string
 
-// Single markdown: content/plugins/<slug>.md  (Overview + Installation + Changelog)
 const { data: plugin } = await useAsyncData(`plugin-${slug}`, () =>
   queryCollection('content').path(`/plugins/${slug}`).first(),
 )
@@ -23,14 +14,6 @@ if (!plugin.value) {
 
 const pluginData = computed(() => plugin.value!)
 const logoFailed = ref(false)
-
-// Body split into the three tabs
-const sections = computed(() => splitPluginBody((plugin.value?.body?.value ?? []) as any[]))
-
-// TOC = the "###" headings under the active tab's "##"
-const tocLinks = computed(() =>
-  plugin.value?.body?.toc?.links?.find(l => l.id === activeTab.value)?.children ?? [],
-)
 
 useSeoMeta({
   title: () => `${pluginData.value.title} | Ambiente Livre Labs`,
@@ -93,25 +76,13 @@ useSeoMeta({
       </div>
 
       <div class="grid grid-cols-[minmax(0,1fr)_16rem] gap-8">
-        <!-- Tabs: every tab comes from the same markdown -->
-        <UTabs v-model="activeTab" color="neutral" variant="link" :content="true" :items="items" class="w-full">
-          <template #content="{ item }">
-            <div class="p-4">
-              <PluginChangelog v-if="item.value === 'changelog'" :nodes="sections.changelog" :doc="plugin!"  />
-
-              <ContentRenderer v-else-if="sections[item.value as PluginTab].length"
-                :value="toDoc(plugin, sections[item.value as PluginTab])" />
-
-              <p v-else class="text-sm text-zinc-500">Nothing here yet.</p>
-            </div>
-          </template>
-        </UTabs>
+        <ContentRenderer :value="plugin!" class="w-full" />
 
         <!-- Sidebar -->
-        <aside class="sticky top-10 flex flex-col gap-2 self-start overflow-x-clip">
-          <ContentTable :links="tocLinks" />
+        <aside class="sticky top-(--ui-header-height) flex flex-col gap-2 self-start overflow-x-clip">
+          <ContentTable :page="plugin!" />
 
-          <USeparator class="py-4 w-full" :avatar="{ src: 'https://github.com/alfresco.png', loading: 'lazy' }" />
+          <USeparator class="py-4 w-full" :avatar="{ src: pluginData.logo, loading: 'lazy' }" />
 
           <div class="px-4 py-2">
             <div class="grid grid-rows-3 gap-2">

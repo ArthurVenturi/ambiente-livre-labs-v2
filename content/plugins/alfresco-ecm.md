@@ -2,11 +2,8 @@
 title: Alfresco ECM
 categories:
   - ECM
-software:
-  - Alfresco Content Services
 description: Reusable extensions for Alfresco Content Services, including document lifecycle integration, metadata handling and enterprise content workflows.
 featured: true
-logo: /plugins/logos/alfresco.svg
 github:
   stars: 98
   license: Apache-2.0
@@ -26,15 +23,18 @@ github:
     - login: miguel
       avatarUrl: https://avatars.githubusercontent.com/u/97977665?v=4
       url: https://github.com/miguel
-initials: AL
 keywords:
   - Autentication
 kind: plugin
 license: Apache-2.0
-openSource: true
+logo: /plugins/logos/alfresco.svg
 publisher: Ambiente Livre Labs
+software:
+  - Alfresco Content Services
 type: Extension
 verified: true
+initials: AL
+openSource: true
 install:
   packageManager: npm
   command: npm install @ambientelivre/alfresco-ecm
@@ -115,3 +115,5 @@ export default defineConfig({
 2024-11-20
 
 - Initial release
+
+### v0.1.0
