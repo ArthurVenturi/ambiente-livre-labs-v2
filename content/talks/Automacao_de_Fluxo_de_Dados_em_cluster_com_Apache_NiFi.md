@@ -4,8 +4,10 @@ title: "Automação de Fluxo de Dados em cluster com Apache Nifi"
 description: "Uma apresentação prática sobre como preparar o MySQL de origem para Change Data Capture com Debezium e Kafka."
 speaker: Marcio Junior Vieira
 category: Big Data & Data Science
-conference: ConFLOSS
-edition: "2024"
+conference: 
+    name: ConFLOSS
+    edition: "2024"
+    logo: /talks/CONFLOSS/logo/confloss.avif
 pdf: /talks/CONFLOSS/2024/Automacao_de_Fluxo_de_Dados_em_cluster_com_Apache_NiFi.pdf
 ---
 

@@ -32,6 +32,10 @@
   font-family: var(--font-sans);
 }
 
+:root:not(.dark) {
+  --ui-text-muted: #526174;
+}
+
 /* 
 h1 {
   font-family: var(--font-header);

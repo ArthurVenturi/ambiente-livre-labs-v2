@@ -16,9 +16,10 @@ const talks = computed<Talk[]>(() => (talkPages.value ?? []).flatMap((page) => {
     pdf: page.pdf,
     conference: {
       id: page.conference ?? 'conference',
-      name: page.conference ?? 'Conference',
-      initials: (page.conference ?? 'AL').slice(0, 2).toUpperCase(),
-      edition: page.edition ?? '',
+      name: page.conference.name ?? 'Conference',
+      initials: (page.conference ?? 'AL'),
+      logo: page.conference.logo ?? '',
+      edition: page.conference.edition ?? '',
     },
   }]
 }))
@@ -30,7 +31,7 @@ const categories = computed(() => [...new Set(talks.value.map(talk => talk.categ
 const categoryValue = (category: string) => category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const categoryItems = computed(() => [
   { label: 'All talks', value: 'all', icon: 'lucide:layout-grid' },
-  ...categories.value.map(category => ({ label: category, value: categoryValue(category), icon: 'lucide:database' })),
+  ...categories.value.map(category => ({ label: category, value: categoryValue(category) })),
 ])
 
 const sortItems = [
@@ -109,7 +110,7 @@ useSeoMeta({
           class="group rounded-xl"
         >
           <div class="relative aspect-video overflow-hidden rounded-xl bg-zinc-100 ring-1 ring-black/10 dark:bg-zinc-900 dark:ring-white/10">
-            <TalksPdfViewer :src="talk.pdf" preview class="pointer-events-none absolute inset-0" />
+            <TalksPdfViewer :src="talk.pdf" preview lazy class="pointer-events-none absolute inset-0" />
             <NuxtLink
               :to="`/talks/${talk.slug}`"
               :aria-label="`Open ${talk.title}`"
@@ -120,7 +121,9 @@ useSeoMeta({
           <NuxtLink :to="`/talks/${talk.slug}`" class="mt-3 flex gap-3 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <UAvatar
               :text="talk.conference.initials"
-              :alt="talk.conference.name"
+              :src="talk.conference.logo"
+              :alt="talk.category"
+              loading="lazy"
               size="md"
               class="shrink-0 bg-sky-50 font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300"
             />
@@ -128,10 +131,10 @@ useSeoMeta({
               <h2 class="line-clamp-2 text-sm font-semibold leading-snug text-zinc-900 dark:text-white">
                 {{ talk.title }}
               </h2>
-              <p class="mt-1 truncate text-xs text-zinc-500">
+              <p class="mt-1 truncate text-xs text-zinc-600 dark:text-zinc-400">
                 {{ talk.speaker }} · {{ talk.conference.name }} {{ talk.conference.edition }}
               </p>
-              <p class="text-xs text-zinc-500">{{ talk.category }}</p>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400">{{ talk.category }}</p>
             </div>
           </NuxtLink>
         </article>

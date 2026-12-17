@@ -12,6 +12,8 @@ const railOpen = ref(true)
 const pageCount = ref(0)
 const loading = ref(true)
 const pdfViewer = ref<InstanceType<typeof PdfViewer> | null>(null)
+let thumbnailObserver: IntersectionObserver | undefined
+const thumbnailPages = new Map<HTMLCanvasElement, number>()
 
 const slides = computed(() => Array.from({ length: pageCount.value }, (_, i) => i + 1))
 
@@ -46,12 +48,46 @@ function renderThumbnail(canvas: HTMLCanvasElement, slide: number) {
 }
 
 function setThumbnailCanvas(element: unknown, slide: number) {
-  if (element instanceof HTMLCanvasElement && pageCount.value) renderThumbnail(element, slide)
+  if (!(element instanceof HTMLCanvasElement) || !pageCount.value) return
+
+  if (!thumbnailObserver) {
+    thumbnailPages.set(element, slide)
+    return
+  }
+  thumbnailPages.set(element, slide)
+  thumbnailObserver.observe(element)
 }
 
 watch(() => props.src, () => {
   pageCount.value = 0
   loading.value = true
+  thumbnailObserver?.disconnect()
+  thumbnailPages.clear()
+})
+
+onMounted(() => {
+  if ('IntersectionObserver' in window) {
+    thumbnailObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const canvas = entry.target as HTMLCanvasElement
+        const slide = thumbnailPages.get(canvas)
+        if (slide === undefined) continue
+        thumbnailPages.delete(canvas)
+        thumbnailObserver?.unobserve(canvas)
+        renderThumbnail(canvas, slide)
+      }
+    }, { rootMargin: '100px' })
+    for (const canvas of thumbnailPages.keys()) thumbnailObserver.observe(canvas)
+  } else {
+    for (const [canvas, slide] of thumbnailPages) renderThumbnail(canvas, slide)
+    thumbnailPages.clear()
+  }
+})
+
+onBeforeUnmount(() => {
+  thumbnailObserver?.disconnect()
+  thumbnailPages.clear()
 })
 
 // Fits the slide to the stage height first, then scales with the zoom level
@@ -99,7 +135,7 @@ const slideStyle = computed(() => ({
             class="h-7 w-12 rounded-md border border-zinc-200 bg-transparent text-center text-sm text-zinc-900 [appearance:textfield] focus:border-sky-500 dark:border-zinc-700 dark:text-white [&::-webkit-inner-spin-button]:appearance-none"
             @change="onPageInput"
           >
-          <span>/ {{ pageCount || '—' }}</span>
+          <span class="text-zinc-700 dark:text-zinc-300">/ {{ pageCount || '—' }}</span>
         </div>
         <UButton color="neutral" variant="ghost" size="sm" square icon="lucide:chevron-right"
           aria-label="Next slide" :disabled="loading || page >= pageCount" @click="go(page + 1)" />
@@ -114,7 +150,7 @@ const slideStyle = computed(() => ({
         <button
           type="button"
           class="min-w-12 rounded-md px-1.5 py-1 text-center text-xs tabular-nums text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/10"
-          aria-label="Reset zoom"
+          :aria-label="`${zoom}%, reset zoom`"
           @click="setZoom(100)"
         >
           {{ zoom }}%

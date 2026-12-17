@@ -33,7 +33,7 @@ const pages = [
 <template>
     <nav class="relative flex items-center justify-between gap-6 px-6 py-4 md:px-12 lg:px-24 xl:px-40">
         <NuxtLink to="/" class="shrink-0 no-underline">
-            <NuxtImg src="/logo.avif" class="h-16 w-32 object-contain" alt="Ambiente Livre Labs" />
+            <NuxtImg src="/logo.avif" class="h-16 w-auto object-contain" alt="Ambiente Livre Labs" :preload="{ fetchPriority: 'high' }" />
         </NuxtLink>
 
         <!-- Desktop Nav Items -->

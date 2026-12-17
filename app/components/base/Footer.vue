@@ -20,7 +20,7 @@ const socials = [
     </p>
 
     <div class="flex flex-wrap items-center justify-between gap-4">
-      <p class="dark:text-labs-slate">Copyright {{ currentYear }} © Ambiente Livre Labs</p>
+      <p class="text-zinc-700 dark:text-zinc-300">Copyright {{ currentYear }} © Ambiente Livre Labs</p>
 
       <nav class="inline-flex items-center gap-4">
         <a

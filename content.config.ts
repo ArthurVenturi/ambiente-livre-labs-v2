@@ -22,6 +22,11 @@ const github = z.object({
   })),
 })
 
+const conference = z.object({
+  name: z.string(),
+  logo: z.string().optional(),
+  edition: z.string(),
+})
 
 export default defineContentConfig({
   collections: {
@@ -54,7 +59,7 @@ export default defineContentConfig({
         speaker: z.string().optional(),
         category: z.string().optional(),
         date: z.string().optional(),
-        conference: z.string().optional(),
+        conference: conference,
         edition: z.string().optional(),
         pdf: z.string().optional(),
       }),

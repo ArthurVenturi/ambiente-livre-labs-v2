@@ -4,8 +4,10 @@ title: "Apache Zeppelin — Um Laboratório Open Source Para Quem Não Tem Medo 
 description: "vamos explorar o Apache Zeppelin, uma ferramenta open-source que faz da análise de dados uma experiência interativa, colaborativa e (pasmem) prazerosa."
 speaker: Marcio Junior Vieira
 category: Big Data & Data Science
-conference: ConFLOSS
-edition: "2025"
+conference: 
+    name: ConFLOSS
+    edition: "2025"
+    #logo: /talks/CONFLOSS/logo/confloss.avif
 pdf: /talks/CONFLOSS/2025/Apache_Zeppelin_O_Laboratorio_Open_Source_para_Cientistas_de_Dados.pdf
 ---
 

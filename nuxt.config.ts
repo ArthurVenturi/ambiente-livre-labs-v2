@@ -1,10 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  app: {
+    head: {
+      htmlAttrs: {
+        lang: "en",
+      },
+    },
+  },
   modules: [
     '@nuxt/content',
     'nuxt-studio',
     '@nuxt/ui',
-    '@nuxt/fonts',
     '@nuxt/icon/module',
     '@nuxt/image',
     'nuxt-webhook-validators',
@@ -24,7 +30,6 @@ export default defineNuxtConfig({
     }
   },
   studio: {
-    route: '/_studio',
     repository: {
       provider: 'github', // 'github' or 'gitlab', default: 'github'
       owner: 'ambientelivre', // your GitHub/GitLab username or organization
@@ -44,5 +49,5 @@ export default defineNuxtConfig({
   },
   nitro: {
     compressPublicAssets: true,
-  }
+  },
 })

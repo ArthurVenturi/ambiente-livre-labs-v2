@@ -144,7 +144,7 @@ useSeoMeta({
                   <template #content>
                     <UCheckboxGroup v-model="selectedTypes" :items="typeFilterItems" color="primary" variant="list"
                       class="mt-3"
-                      :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-400' }" />
+                      :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-600 dark:text-zinc-400' }" />
                   </template>
                 </UCollapsible>
                 <UCollapsible
@@ -160,7 +160,7 @@ useSeoMeta({
                   <template #content>
                     <UCheckboxGroup v-model="selectedPublishers" :items="publisherFilterItems" color="primary"
                       variant="list" class="mt-3"
-                      :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-400' }" />
+                      :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-600 dark:text-zinc-400' }" />
                   </template>
                 </UCollapsible>
                 <UCollapsible
@@ -176,7 +176,7 @@ useSeoMeta({
                   <template #content>
                     <UCheckboxGroup v-model="selectedLicenses" :items="licenseFilterItems" color="primary"
                       variant="list" class="mt-3"
-                      :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-400' }" />
+                      :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-600 dark:text-zinc-400' }" />
                   </template>
                 </UCollapsible>
               </div>
@@ -200,7 +200,7 @@ useSeoMeta({
               <template #content>
                 <UCheckboxGroup v-model="selectedTypes" :items="typeFilterItems" color="primary" variant="list"
                   class="mt-3"
-                  :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-400' }" />
+                  :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-600 dark:text-zinc-400' }" />
               </template>
             </UCollapsible>
             <UCollapsible
@@ -215,7 +215,7 @@ useSeoMeta({
               <template #content>
                 <UCheckboxGroup v-model="selectedPublishers" :items="publisherFilterItems" color="primary"
                   variant="list" class="mt-3"
-                  :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-400' }" />
+                  :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-600 dark:text-zinc-400' }" />
               </template>
             </UCollapsible>
             <UCollapsible
@@ -230,7 +230,7 @@ useSeoMeta({
               <template #content>
                 <UCheckboxGroup v-model="selectedLicenses" :items="licenseFilterItems" color="primary" variant="list"
                   class="mt-3"
-                  :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-400' }" />
+                  :ui="{ item: 'flex min-h-8 items-center text-xs px-2', label: 'text-zinc-600 dark:text-zinc-400', description: 'ml-auto text-[10px] text-zinc-600 dark:text-zinc-400' }" />
               </template>
             </UCollapsible>
           </div>
@@ -240,7 +240,7 @@ useSeoMeta({
         <section class="min-w-0 lg:col-start-2 lg:row-start-3" aria-label="Plugin catalog results">
           <div class="flex items-start gap-4 pb-4">
             <div class="min-w-0 flex-1">
-              <p class="mb-1 text-[0.65rem] font-bold tracking-[0.12em] text-zinc-400">PLUGIN CATALOG</p>
+              <p class="mb-1 text-[0.65rem] font-bold tracking-[0.12em] text-zinc-600 dark:text-zinc-400">PLUGIN CATALOG</p>
               <div class="flex min-w-0 flex-wrap items-center gap-2 text-lg font-semibold">
                 <span>{{ resultLabel }}</span>
                 <UBadge color="neutral" variant="soft">{{ filteredPlugins.length }}</UBadge>

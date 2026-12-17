@@ -4,8 +4,10 @@ title: "The Tahopen Project – Universal Business Intelligence Platform"
 description: "Vamos conhecer Tahopen, nascida como fork do Pentaho 10.1, em resposta à sua migração para a Business Source License"
 speaker: Marcio Junior Vieira
 category: Big Data & Data Science
-conference: ConFLOSS
-edition: "2025"
+conference: 
+    name: ConFLOSS
+    edition: "2025"
+    logo: /talks/CONFLOSS/logo/confloss.avif
 pdf: /talks/CONFLOSS/2025/The_Tahopen_Project_Universal_Business_Intelligence_Platform.pdf
 ---
 

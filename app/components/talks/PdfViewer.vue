@@ -5,8 +5,10 @@ import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs
 const props = withDefaults(defineProps<{
   src: string
   preview?: boolean
+  lazy?: boolean
 }>(), {
   preview: false,
+  lazy: false,
 })
 const emit = defineEmits<{
   loaded: [pageCount: number]
@@ -24,9 +26,11 @@ let documentTask: PDFDocumentLoadingTask | undefined
 let pdfDocument: PDFDocumentProxy | undefined
 let renderTask: RenderTask | undefined
 let resizeObserver: ResizeObserver | undefined
+let loadObserver: IntersectionObserver | undefined
 const thumbnailRenderTasks = new Map<HTMLCanvasElement, RenderTask>()
 let loadSequence = 0
 let renderSequence = 0
+let hasStartedLoading = false
 
 async function renderPage() {
   if (!pdfDocument || !canvas.value || !container.value) return
@@ -105,6 +109,11 @@ async function loadDocument() {
   }
 }
 
+function startLoading() {
+  hasStartedLoading = true
+  void loadDocument()
+}
+
 async function renderThumbnail(canvasElement: HTMLCanvasElement, pageNumber: number) {
   if (!pdfDocument) return
 
@@ -141,7 +150,7 @@ watch(currentPage, () => {
 })
 
 watch(() => props.src, () => {
-  void loadDocument()
+  if (!props.lazy || hasStartedLoading) startLoading()
 })
 
 onMounted(() => {
@@ -149,12 +158,24 @@ onMounted(() => {
     if (pdfDocument) void renderPage()
   })
   if (container.value) resizeObserver.observe(container.value)
-  void loadDocument()
+
+  if (props.lazy && container.value && 'IntersectionObserver' in window) {
+    loadObserver = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        loadObserver?.disconnect()
+        startLoading()
+      }
+    }, { rootMargin: '100px' })
+    loadObserver.observe(container.value)
+  } else {
+    startLoading()
+  }
 })
 
 onBeforeUnmount(() => {
   loadSequence++
   renderSequence++
+  loadObserver?.disconnect()
   resizeObserver?.disconnect()
   renderTask?.cancel()
   for (const task of thumbnailRenderTasks.values()) task.cancel()
