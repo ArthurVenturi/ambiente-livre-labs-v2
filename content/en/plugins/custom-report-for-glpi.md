@@ -63,7 +63,7 @@ Technician Report
 Installation
 ------------
 
-This plugins installs as any other GLPI plugin.
+This plugin installs like any other GLPI plugin.
 
 1. Place the current source code tree in a directory named `customreport` and move this
    one inside the `plugins` directory of your GLPI installation.
@@ -76,7 +76,7 @@ Refresh the page and enjoy
 Uninstallation
 --------------
 
-This plugins uninstalls as any other GLPI plugin.
+This plugin uninstalls like any other GLPI plugin.
 
 1. Go to *Setup* > *Plugins*.
 2. Look for the *Custom Report* plugin's row.

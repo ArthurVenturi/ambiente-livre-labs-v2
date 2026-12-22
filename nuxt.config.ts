@@ -1,14 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  app: {
-    head: {
-      htmlAttrs: {
-        lang: "en",
-      },
-    },
-  },
   modules: [
     '@nuxt/content',
+    '@nuxtjs/i18n',
+    'nuxt-llms',
     'nuxt-studio',
     '@nuxt/ui',
     '@nuxt/icon/module',
@@ -17,9 +12,22 @@ export default defineNuxtConfig({
     '@nuxt/hints'
   ],
   devtools: {
-    enabled: true,
+    enabled: false,
   },
-  compatibilityDate: '2024-04-03',
+  i18n: {
+    defaultLocale: 'pt-BR',
+    locales: [
+      { code: 'pt-BR', name: 'Português (Brasil)', language: 'pt-BR', file: 'pt-BR.json' },
+      { code: 'en', name: 'English', language: 'en-US', file: 'en.json' },
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+    },
+    strategy: 'prefix_except_default',
+  },
+  compatibilityDate: '2026-12-17',
   routeRules: {
     '/': { prerender: true },
   },

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
+const { t } = useI18n()
+const collection = useLocaleCollection('talks')
 
 const { data: talk } = await useAsyncData(
-  () => `talk-${slug.value}`,
-  () => queryCollection('talks').path(`/talks/${slug.value}`).first(),
-  { watch: [slug] },
+  () => `talk-${collection.value}-${slug.value}`,
+  () => queryCollection(collection.value).path(`/talks/${slug.value}`).first(),
+  { watch: [slug, collection] },
 )
 
 if (!talk.value?.pdf) {
@@ -13,8 +15,8 @@ if (!talk.value?.pdf) {
 }
 
 useSeoMeta({
-  title: () => `${talk.value?.title ?? 'Talk'} | Ambiente Livre Labs`,
-  description: () => talk.value?.description ?? 'Conference presentation from Ambiente Livre Labs.',
+  title: () => t('seo.itemTitle', { title: talk.value?.title ?? t('seo.talkTitleFallback') }),
+  description: () => talk.value?.description ?? t('seo.talkDescriptionFallback'),
 })
 
 const pdfSrc = computed(() => talk.value?.pdf ?? '')

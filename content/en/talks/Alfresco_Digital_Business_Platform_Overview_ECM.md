@@ -1,9 +1,9 @@
 ---
 kind: talk
 title: "Alfresco: Digital Business Platform Overview (ECM)"
-description: "Apresentaremos um panorama geral da plataforma Alfresco, uma solução de código aberto e software livre voltada para gestão de conteúdo empresarial (ECM - Enterprise Content Management)."
+description: "An overview of Alfresco, an open-source platform for enterprise content management (ECM)."
 speaker: Williane Delfino Pinheiro
-category: ECM & BPMN Plataform
+category: ECM & BPMN Platform
 conference: 
     name: ConFLOSS
     edition: "2023"

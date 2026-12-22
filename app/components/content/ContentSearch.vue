@@ -1,7 +1,12 @@
 <script setup lang="ts">
-const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('content'))
+const collection = useLocaleCollection('content')
+const { data: navigation } = await useAsyncData(
+    () => `navigation-${collection.value}`,
+    () => queryCollectionNavigation(collection.value),
+    { watch: [collection] },
+)
 
-const { search, status, init } = useSearchCollection('content', {
+const { search, status, init } = useSearchCollection(collection, {
     immediate: false,
     ignoredTags: ['style']
 })

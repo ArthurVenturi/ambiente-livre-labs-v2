@@ -2,6 +2,16 @@
 
 Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.
 
+## Languages and content
+
+Portuguese (Brazil) is the default language at `/`; English pages use the `/en` prefix.
+On the root page, the preferred browser language is detected and saved in a locale
+cookie. Missing translations fall back to Portuguese (Brazil). Visitors can change
+the language with the locale selector in the footer. Keep the same
+content structure and filenames in `content/pt-BR/` and `content/en/` so language
+switches can stay on the corresponding page. Plugin documents belong in each locale's
+`plugins/` directory, and talks belong in `talks/`.
+
 ## Setup
 
 Make sure to install dependencies:

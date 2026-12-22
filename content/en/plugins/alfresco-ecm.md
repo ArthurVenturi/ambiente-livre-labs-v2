@@ -24,7 +24,7 @@ github:
       avatarUrl: https://avatars.githubusercontent.com/u/97977665?v=4
       url: https://github.com/miguel
 keywords:
-  - Autentication
+  - Authentication
 kind: plugin
 license: Apache-2.0
 logo: /plugins/logos/alfresco.svg
@@ -47,7 +47,7 @@ Extend document lifecycle and metadata workflows in Alfresco Content Services.
 
 ## Overview
 
-Alfresco ECM is a set of reusable modules that plug into reflex into all Alfresco Content Services and cover the most common enterprise content scenarios.
+Alfresco ECM is a set of reusable modules that integrate with Alfresco Content Services and cover common enterprise content scenarios.
 
 ### Features
 

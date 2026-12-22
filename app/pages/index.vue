@@ -1,7 +1,9 @@
 <script setup lang="ts">
+const { t } = useI18n()
+
 useSeoMeta({
-  title: 'Ambiente Livre Labs | Open-source plugins',
-  description: 'Discover open-source plugins and integrations for the software your teams rely on.',
+  title: () => t('seo.homeTitle'),
+  description: () => t('seo.homeDescription'),
 })
 </script>
 

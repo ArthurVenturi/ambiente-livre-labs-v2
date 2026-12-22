@@ -3,9 +3,12 @@ import type { Plugin } from '~/types/plugin'
 
 const props = defineProps<{ plugin: Plugin }>()
 const logoFailed = ref(false)
+const localePath = useLocalePath()
+const { t } = useI18n()
+const typeLabel = computed(() => t(`pluginTypes.${props.plugin.type.toLowerCase()}`))
 
 const pluginUrl = computed(() => {
-  return `/catalog/plugins/${props.plugin.title.toLowerCase().replace(/\s+/g, '-')}`
+  return localePath(`/catalog/plugins/${props.plugin.title.toLowerCase().replace(/\s+/g, '-')}`)
 })
 </script>
 
@@ -30,7 +33,7 @@ const pluginUrl = computed(() => {
                 {{ plugin.title }}
               </h3>
               <p class="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
-                by {{ plugin.publisher }}
+                {{ $t('component.by') }} {{ plugin.publisher }}
               </p>
             </div>
           </div>
@@ -40,11 +43,11 @@ const pluginUrl = computed(() => {
         </p>
 
         <div class="mt-auto flex items-center justify-between gap-2 pt-3 dark:border-zinc-700">
-          <div class="flex min-w-0 flex-wrap gap-1.5" aria-label="Plugin categories">
+          <div class="flex min-w-0 flex-wrap gap-1.5" :aria-label="$t('component.pluginCategories')">
             <UBadge v-for="category in plugin.categories" :key="category" color="neutral" variant="soft" size="sm"
               class="text-[10px]">
               <Icon name="line-md:link" class="mr-1" aria-hidden="true" />
-              {{ plugin.type }}
+              {{ typeLabel }}
             </UBadge>
           </div>
         </div>

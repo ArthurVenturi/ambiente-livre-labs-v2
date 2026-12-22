@@ -1,7 +1,7 @@
 ---
 kind: talk
 title: "Low-Code Data Science with Pentaho Machine Intelligence"
-description: "Uma apresentação prática sobre Low Code com Pentaho Machine Intelligence"
+description: "A practical introduction to low-code with Pentaho Machine Intelligence."
 speaker: Marcio Junior Vieira
 category: Big Data & Data Science
 conference: 

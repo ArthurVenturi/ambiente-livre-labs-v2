@@ -4,10 +4,15 @@ interface SoftwareLogo {
   logo: string
 }
 
-const { data: plugins } = await useAsyncData('landing-software-marquee', () =>
-  queryCollection('content')
+const { t } = useI18n()
+const collection = useLocaleCollection('content')
+const localePath = useLocalePath()
+const { data: plugins } = await useAsyncData(
+  () => `landing-software-categories-${collection.value}`,
+  () => queryCollection(collection.value)
     .select('software', 'logo')
     .all(),
+  { watch: [collection] },
 )
 
 const uniqueSoftware = computed(() => [
@@ -51,8 +56,10 @@ const marqueeRows = computed(() => {
 </script>
 
 <template>
-  <UPageSection title="Browse By Software"
-    description="Explore open-source plugins built for the software your team already uses.">
+  <UPageSection
+    :title="t('landing.softwareHeading')"
+    :description="t('landing.softwareDescription')"
+  >
     <div class="flex w-full min-w-0 flex-col">
       <div v-if="marqueeRows.length" class="w-full min-w-0 space-y-3 py-8 lg:py-12 md:py-8 sm:py-4">
         <div
@@ -89,7 +96,7 @@ const marqueeRows = computed(() => {
           </UMarquee>
         </div>
 
-        <ul class="sr-only" aria-label="Software supported by catalog plugins">
+        <ul class="sr-only" :aria-label="t('landing.softwareListLabel')">
           <li v-for="software in uniqueSoftware" :key="software">{{ software }}</li>
         </ul>
       </div>
