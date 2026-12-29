@@ -18,15 +18,12 @@ const socials = [
 </script>
 
 <template>
-  <footer class="flex flex-col gap-6 px-6 py-5 text-zinc-900 transition-colors duration-300 sm:px-12 lg:px-24">
+  <footer class="flex flex-col gap-6 px-6 py-5 text-zinc-900 transition-colors duration-300 sm:px-12 lg:px-24 relative">
     <p
-      class="text-5xl font-extrabold leading-none text-transparent sm:text-7xl lg:text-8xl"
+      class="text-5xl font-extrabold leading-none text-transparent sm:text-7xl lg:text-8xl absolute bottom-2 opacity-10"
       style="-webkit-text-stroke: 2px black;"
     >
       AMBIENTE LIVRE <span style="-webkit-text-stroke: 2px #078DEB;">LABS</span>
-    </p>
-    <p class="text-sm leading-6 text-zinc-600 dark:text-zinc-400 sm:text-base">
-      {{ t('component.footerTagline') }}
     </p>
 
     <div class="flex flex-wrap items-center justify-between gap-4">
@@ -39,10 +36,9 @@ const socials = [
           :locales="locales"
           :aria-label="t('component.language')"
           class="w-48 rounded-full"
-          variant="soft"
-          :leading="hidden"
+          variant="ghost"
           size="sm"
-          :ui="{ leading: 'hidden' }"
+          leading-icon="lucide:languages"
           @update:model-value="setLocale($event)"
         />
       </div>
