@@ -6,6 +6,7 @@ software:
   - GLPI
 description: Allows you to use time posting in tasks to manage hours spent per customer using groups as customer separation.
 featured: false
+repository: https://github.com/ambientelivre/custom-report
 logo: /plugins/logos/glpi.avif
 github:
   stars: 98
@@ -34,7 +35,6 @@ type: Extension
 kind: plugin
 license: GPL-3.0
 publisher: Ambiente Livre Labs
-type: Extension
 verified: true
 ---
 

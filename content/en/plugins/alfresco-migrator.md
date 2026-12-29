@@ -6,6 +6,7 @@ software:
   - Alfresco Content Services
 description: Extends Alfresco import and export capabilities to simplify data and content migration between repositories and external systems.
 featured: false
+repository: https://github.com/ambientelivre/alfresco-migrator
 logo: /plugins/logos/alfresco.svg
 github:
   stars: 98

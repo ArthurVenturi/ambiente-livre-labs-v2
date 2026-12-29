@@ -4,6 +4,7 @@ categories:
   - ECM
 description: Reusable extensions for Alfresco Content Services, including document lifecycle integration, metadata handling and enterprise content workflows.
 featured: true
+repository: https://github.com/ambientelivre/alfresco-ecm
 github:
   stars: 98
   license: Apache-2.0

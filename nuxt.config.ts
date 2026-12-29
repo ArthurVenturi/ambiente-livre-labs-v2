@@ -51,9 +51,15 @@ export default defineNuxtConfig({
   runtimeConfig:{
     webhook: {
       github: {
-        secretKey: import.meta.env.GITHUB_WEBHOOK_SECRET_KEY,
-      }
-    }
+        secretKey: import.meta.env.GITHUB_WEBHOOK_SECRET_KEY ,
+        token: '',
+      },
+    },
+    githubContent: {
+      owner: 'ambientelivre',
+      repository: 'ambiente-livre-labs-v2',
+      branch: 'development',
+    },
   },
   nitro: {
     compressPublicAssets: true,

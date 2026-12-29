@@ -6,7 +6,8 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview"
+    "preview": "nuxt preview",
+    "test:webhook": "node --test server/utils/github-content-sync.test.mjs"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",

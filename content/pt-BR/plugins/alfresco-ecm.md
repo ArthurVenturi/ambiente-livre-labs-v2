@@ -6,6 +6,7 @@ software:
   - Alfresco Content Services
 description: Extensões reutilizáveis para o Alfresco Content Services, com integração do ciclo de vida de documentos, gerenciamento de metadados e fluxos de conteúdo corporativo.
 featured: true
+repository: https://github.com/ambientelivre/alfresco-ecm
 github:
   stars: 98
   license: Apache-2.0

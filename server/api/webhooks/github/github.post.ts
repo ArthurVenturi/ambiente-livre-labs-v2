@@ -1,13 +1,49 @@
-export default defineEventHandler(async (event) => {
-  const isValidWebhook = await isValidGitHubWebhook(event)
+interface GitHubWebhookPayload {
+  action?: string
+  repository?: {
+    full_name?: string
+  }
+}
 
-  if (!isValidWebhook) {
-    throw createError({ status: 401, message: 'Unauthorized: webhook is not valid' })
+export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig(event)
+
+  if (!config.webhook.github.secretKey) {
+    throw createError({ statusCode: 500, statusMessage: 'GitHub webhook secret is not configured' })
   }
 
-  const body = await readBody(event)
+  if (!await isValidGitHubWebhook(event)) {
+    throw createError({ statusCode: 401, statusMessage: 'Invalid GitHub webhook signature' })
+  }
 
-  console.log('Received GitHub webhook event:', body)
+  const eventName = getHeader(event, 'x-github-event')
+  const payload = await readBody<GitHubWebhookPayload>(event)
+  const shouldSynchronize = eventName === 'push'
+    || (eventName === 'release' && payload.action === 'published')
 
-  return { success: true, event: body.action }
-})   
+  if (!shouldSynchronize || !payload.repository?.full_name) {
+    return { status: 'ignored', reason: 'unsupported_event' }
+  }
+
+  const targetRepository = `${config.githubContent.owner}/${config.githubContent.repository}`
+
+  if (payload.repository.full_name.toLowerCase() === targetRepository.toLowerCase()) {
+    return { status: 'ignored', reason: 'content_repository_event' }
+  }
+
+  if (!config.webhook.github.token) {
+    throw createError({ statusCode: 500, statusMessage: 'GitHub API token is not configured' })
+  }
+
+  const result = await synchronizeGitHubRepositoryContent(
+    payload.repository.full_name,
+    {
+      token: config.webhook.github.token,
+      owner: config.githubContent.owner,
+      repository: config.githubContent.repository,
+      branch: config.githubContent.branch,
+    },
+  )
+
+  return { status: result.status, repository: payload.repository.full_name, updatedFiles: result.updatedFiles }
+})

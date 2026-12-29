@@ -12,6 +12,32 @@ content structure and filenames in `content/pt-BR/` and `content/en/` so languag
 switches can stay on the corresponding page. Plugin documents belong in each locale's
 `plugins/` directory, and talks belong in `talks/`.
 
+## GitHub content webhook
+
+Deploy the Nuxt server (static generation does not support this endpoint), then
+configure a GitHub webhook on each plugin repository that should refresh its
+catalog metadata:
+
+- Payload URL: `https://<your-domain>/api/webhooks/github/github`
+- Content type: `application/json`
+- Events: `push` and `releases`
+- Secret: a high-entropy value stored as `NUXT_WEBHOOK_GITHUB_SECRET_KEY`
+
+Set `NUXT_WEBHOOK_GITHUB_TOKEN` to a fine-grained token with **Contents: read and
+write** access to the catalog repository. The defaults target
+`ambientelivre/ambiente-livre-labs-v2` on `development`; override them with
+`NUXT_GITHUB_CONTENT_OWNER`, `NUXT_GITHUB_CONTENT_REPOSITORY`, and
+`NUXT_GITHUB_CONTENT_BRANCH` when deploying elsewhere.
+
+Each plugin Markdown file must declare its source repository in the
+`repository` frontmatter field. On a push or published release, the webhook
+fetches the repository, latest release, and contributors from the GitHub REST
+API and commits refreshed `github` metadata to matching English and Portuguese
+files. Updates are persisted through GitHub's Contents API, so they work on
+hosted and serverless deployments and appear in Nuxt Content/Studio. Events from
+the catalog repository itself are ignored to avoid webhook loops.
+Run the mocked synchronization tests with `pnpm test:webhook`.
+
 ## Setup
 
 Make sure to install dependencies:
